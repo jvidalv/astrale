@@ -1,37 +1,20 @@
 /**
- * Custom class to deal with the shitty ass js dates
+ * Helpers to format js dates
  */
 
-const FORMAT_EUROPEAN = 'european';
-const FORMAT_AMERICAN = 'american';
-
-/**
- * Converts Date object to specified format
- * @param format
- * @param date
- */
-function convertDate(format: string, date: Date): string {
-  const pad = (s) => (s < 10 ? '0' + s : s);
-  switch (format) {
-    default:
-    case FORMAT_EUROPEAN:
-      return [
-        pad(date.getDate()),
-        pad(date.getMonth() + 1),
-        date.getFullYear(),
-      ].join('-');
-    case FORMAT_AMERICAN:
-      return [
-        date.getFullYear(),
-        pad(date.getMonth() + 1),
-        pad(date.getDate()),
-      ].join('-');
-  }
-}
+const pad = (n: number): string => (n < 10 ? `0${n}` : `${n}`);
 
 const DateUtils = {
-  toEuropean: (date: Date): string => convertDate(FORMAT_EUROPEAN, date),
-  toAmerican: (date: Date): string => convertDate(FORMAT_AMERICAN, date),
+  /** dd-mm-yyyy */
+  toEuropean: (date: Date): string =>
+    [pad(date.getDate()), pad(date.getMonth() + 1), date.getFullYear()].join(
+      '-'
+    ),
+  /** yyyy-mm-dd */
+  toAmerican: (date: Date): string =>
+    [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())].join(
+      '-'
+    ),
 };
 
 export default DateUtils;

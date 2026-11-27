@@ -1,61 +1,43 @@
-/**
- * Return zodiac sign by month and day
- * @param day {string}
- * @param month {string}
- * @return {string} name of zodiac sign
- */
-function ZodiacCalculator(day: number, month: number): string {
-  const signs = {
-    Capricorn: 'Capricorn',
-    Aquarius: 'Aquarius',
-    Pisces: 'Pisces',
-    Aries: 'Aries',
-    Taurus: 'Taurus',
-    Gemini: 'Gemini',
-    Cancer: 'Cancer',
-    Leo: 'Leo',
-    Virgo: 'Virgo',
-    Libra: 'Libra',
-    Scorpio: 'Scorpio',
-    Sagittarius: 'Sagittarius',
-  };
+import type { ZodiacSign } from '../constants/zodiac-signs';
 
+/**
+ * Return zodiac sign by day and month (1-12)
+ */
+function ZodiacCalculator(day: number, month: number): ZodiacSign {
   if ((month === 12 && day >= 22) || (month === 1 && day <= 20)) {
-    return signs.Capricorn;
+    return 'Capricorn';
   }
   if ((month === 1 && day >= 21) || (month === 2 && day <= 19)) {
-    return signs.Aquarius;
+    return 'Aquarius';
   }
   if ((month === 2 && day >= 20) || (month === 3 && day <= 20)) {
-    return signs.Pisces;
+    return 'Pisces';
   }
   if ((month === 3 && day >= 21) || (month === 4 && day <= 20)) {
-    return signs.Aries;
+    return 'Aries';
   }
-  if ((month === 4 && day >= 21) || (month === 5 && day <= 20)) {
-    return signs.Taurus;
+  if ((month === 4 && day >= 21) || (month === 5 && day <= 21)) {
+    return 'Taurus';
   }
   if ((month === 5 && day >= 22) || (month === 6 && day <= 22)) {
-    return signs.Gemini;
+    return 'Gemini';
   }
   if ((month === 6 && day >= 23) || (month === 7 && day <= 23)) {
-    return signs.Cancer;
+    return 'Cancer';
   }
   if ((month === 7 && day >= 24) || (month === 8 && day <= 23)) {
-    return signs.Leo;
+    return 'Leo';
   }
   if ((month === 8 && day >= 24) || (month === 9 && day <= 23)) {
-    return signs.Virgo;
+    return 'Virgo';
   }
   if ((month === 9 && day >= 24) || (month === 10 && day <= 23)) {
-    return signs.Libra;
+    return 'Libra';
   }
   if ((month === 10 && day >= 24) || (month === 11 && day <= 22)) {
-    return signs.Scorpio;
+    return 'Scorpio';
   }
-  if ((month === 11 && day >= 23) || (month === 12 && day <= 21)) {
-    return signs.Sagittarius;
-  }
+  return 'Sagittarius';
 }
 
 export default ZodiacCalculator;

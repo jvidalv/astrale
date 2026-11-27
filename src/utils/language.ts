@@ -1,21 +1,33 @@
-import * as Localization from 'expo-localization';
+import { getLocales } from 'expo-localization';
 
 /**
  * Locales supported
  */
-const LANGUAGES = ['es', 'en'];
+const LANGUAGES = ['es', 'en'] as const;
+
+export type SupportedLanguage = (typeof LANGUAGES)[number];
+
+const isSupportedLanguage = (value: string): value is SupportedLanguage =>
+  LANGUAGES.some((language) => language === value);
 
 /**
- * Gets current locale, and if it is not one of the accepted it falls backs to english
+ * Device language code (e.g. "es", "en", "ca")
  */
-function getLocale(): string {
-  const locale = Localization.locale.substr(0, 2);
+export function deviceLanguage(): string {
+  return getLocales()[0].languageCode ?? 'en';
+}
+
+/**
+ * Gets current locale, and if it is not one of the accepted it falls back to english
+ */
+function getLocale(): SupportedLanguage {
+  const locale = deviceLanguage();
   const customLocale = locale === 'ca' ? 'es' : locale;
-  return LANGUAGES.includes(customLocale) ? customLocale : 'en';
+  return isSupportedLanguage(customLocale) ? customLocale : 'en';
 }
 
 const Language = {
-  filteredLocale: (): string => getLocale(),
+  filteredLocale: (): SupportedLanguage => getLocale(),
 };
 
 export default Language;

@@ -6,46 +6,74 @@
 
 ## 🌍 About the app
 
-Astrale is an astrology mobile application made with **React Native**. Uses **Expo** as a toolchain and **Paper** for styling and theming.
+Astrale is an astrology mobile app for iOS and Android built with **React Native**, **Expo** and **TypeScript**. It uses **React Native Paper** for styling and theming and **React Navigation** for navigation.
 
-It also supports multiple languages thanks to **i18n**, by default comes with texts in both English and Spanish.
+Texts come in English and Spanish thanks to **i18n-js**. All the horoscope data ships with the app, so it works offline and needs no backend.
 
-Is only published in Android, as Apple is not accepting more Astrology apps, but works for both platforms.
+## 🧰 Stack
 
-- Android: https://play.google.com/store/apps/details?id=josep.astrale
-
+- Expo SDK 58 (React Native 0.88, React 19)
+- TypeScript in strict mode
+- React Navigation 7 (stack + bottom tabs)
+- React Native Paper 5, with the Material Design 2 theme the app was designed with
+- AsyncStorage for the local session
 
 ## 🔧 Run it yourself
-The app uses Expo for bootstrapping and as develop environment. To get started, first install the dependencies:
+
+Install the dependencies:
+
 ```bash
-$ yarn || npm install
+npm install
 ```
-Then run Expo:
+
+Build and launch a development build on a simulator or device:
+
 ```bash
-$ expo start
+npm run ios
 ```
-Then you can use your own mobile device to run the app or use an Android/iOS emulator. Yes, Expo is amazing.
+
+```bash
+npm run android
+```
+
+Then keep the bundler running with:
+
+```bash
+npm start
+```
+
+Useful checks:
+
+```bash
+npm run typecheck
+```
+
+```bash
+npm run lint
+```
 
 ## 🍋 Features
 
-In the current version you can:
-
-- Check your **daily horoscope**, that includes focus of the day, lucky numbers and compatibility.
+- Check your **daily horoscope**, with the focus of the day, lucky numbers and compatibility.
 - Check **compatibility** with other signs.
 - **Learn more** about astrology and the zodiac.
-- Ask **questions** to our own non AI Astrologers.
+- Ask **questions** to our own non-AI astrologers.
+- Switch between **dark and light themes**.
+- Change to **other signs** with ease (and check their daily horoscope).
 
-As extra features:
+## 🗂️ Project structure
 
-- Switch between **Dark & Light theme**.
-- Change to **other signs** with ease (And check their daily horoscope :p).
+```
+App.tsx              providers (gesture handler, safe area, global state)
+src/main.tsx         session restore, splash screen, themes, navigation root
+src/navigation/      stacks, tabs and typed route params
+src/screens/         onboarding (initials/) and main app screens (main/)
+src/components/      shared UI
+src/constants/       horoscope data, signs, session and themes
+src/translations/    English and Spanish strings
+src/svgs/            illustrations as react-native-svg components
+```
 
-## 🤖 Behind the scenes
-_(Deprecated, now all the data is local)_
+## 📜 History
 
-A good astrology application needs new data for each day and for each sign soooo.... Python scraper to save the day:
-
-- Data: Comes from a [**scraper programmed with Python**](https://github.com/jvidalv/python-vv-scrapers) that each day at midnight goes to astrology pages in spanish and english for the data.
-- Persistence: The data that python extracts **is stored in MongoDB**.
-- Api: A [**PHP rest API layer**](https://github.com/jvidalv/vvadmin) **with an API REST** that dispatches the data to the application.
-- The boss: All of this (deploys, tests, scraping) is possible thanks to a custom **Jenkins**.
+The first version fetched new readings every day from a Python scraper, stored them in MongoDB and served them through a PHP API. That backend is retired and all data now lives in the app.

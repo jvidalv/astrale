@@ -1,8 +1,7 @@
 /**
- * Wait X seconds before continue
- * @param ms
+ * Wait X milliseconds before continue
  */
-const Sleep = (ms: number): Promise<null> =>
+const Sleep = (ms: number): Promise<void> =>
   new Promise((resolve) => setTimeout(resolve, ms));
 
 export default Sleep;

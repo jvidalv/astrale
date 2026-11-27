@@ -1,16 +1,22 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Storer = {
-  set: async (key: string, content: any): Promise<void> => {
-    return await AsyncStorage.setItem(key, JSON.stringify(content));
+  set: async (key: string, content: unknown): Promise<void> => {
+    await AsyncStorage.setItem(key, JSON.stringify(content));
   },
-  get: async (key: string): Promise<any> => {
-    return await AsyncStorage.getItem(key)
-      .then((res) => JSON.parse(res))
-      .catch(() => null);
+  /**
+   * Returns the parsed JSON stored under `key`, or null. Callers validate the shape.
+   */
+  get: async (key: string): Promise<unknown> => {
+    try {
+      const raw = await AsyncStorage.getItem(key);
+      return raw === null ? null : JSON.parse(raw);
+    } catch {
+      return null;
+    }
   },
   delete: async (key: string): Promise<void> => {
-    return await AsyncStorage.removeItem(key);
+    await AsyncStorage.removeItem(key);
   },
 };
 

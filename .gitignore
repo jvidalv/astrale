@@ -21,3 +21,10 @@ src/credentials/google-services.json
 # ides
 .idea
 
+
+# expo
+.expo/
+dist/
+expo-env.d.ts
+/ios
+/android
